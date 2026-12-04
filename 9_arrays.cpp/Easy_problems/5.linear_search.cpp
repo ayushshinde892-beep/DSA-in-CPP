@@ -10,7 +10,7 @@ int main() {
     cout << "Enter array size: ";
     cin >> n;
 
-    vector<int> nums;
+    vector<int> nums(n);
 
     cout << "Enter array elements: ";
     for (int i = 0; i < n; i++) {
