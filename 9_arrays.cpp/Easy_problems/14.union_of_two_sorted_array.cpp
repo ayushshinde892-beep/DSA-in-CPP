@@ -3,20 +3,20 @@
 
 using namespace std;
 
-vector<int> findUnion(const vector<int>& arr1, const vector<int>& arr2) {
+vector<int> findUnion(const vector<int>& a, const vector<int>& b) {
     vector<int> unionArray;
     int i = 0;
     int j = 0;
 
-    while (i < arr1.size() && j < arr2.size()) {
+    while (i < a.size() && j < b.size()) {
         int value;
 
-        if (arr1[i] < arr2[j]) {
-            value = arr1[i++];
-        } else if (arr1[i] > arr2[j]) {
-            value = arr2[j++];
+        if (a[i] < b[j]) {
+            value = a[i++];
+        } else if (a[i] > b[j]) {
+            value = b[j++];
         } else {
-            value = arr1[i++];
+            value = a[i++];
             j++;
         }
 
@@ -25,16 +25,16 @@ vector<int> findUnion(const vector<int>& arr1, const vector<int>& arr2) {
         }
     }
 
-    while (i < arr1.size()) {
-        if (unionArray.empty() || unionArray.back() != arr1[i]) {
-            unionArray.push_back(arr1[i]);
+    while (i < a.size()) {
+        if (unionArray.empty() || unionArray.back() != a[i]) {
+            unionArray.push_back(a[i]);
         }
         i++;
     }
 
-    while (j < arr2.size()) {
-        if (unionArray.empty() || unionArray.back() != arr2[j]) {
-            unionArray.push_back(arr2[j]);
+    while (j < b.size()) {
+        if (unionArray.empty() || unionArray.back() != b[j]) {
+            unionArray.push_back(b[j]);
         }
         j++;
     }
@@ -56,20 +56,20 @@ int main() {
         return 0;
     }
 
-    vector<int> arr1(n1);
-    vector<int> arr2(n2);
+    vector<int> a(n1);
+    vector<int> b(n2);
 
     cout << "Enter first sorted array elements: ";
     for (int i = 0; i < n1; i++) {
-        cin >> arr1[i];
+        cin >> a[i];
     }
 
     cout << "Enter second sorted array elements: ";
     for (int i = 0; i < n2; i++) {
-        cin >> arr2[i];
+        cin >> b[i];
     }
 
-    vector<int> unionArray = findUnion(arr1, arr2);
+    vector<int> unionArray = findUnion(a, b);
 
     cout << "Union of the two arrays: ";
     for (int value : unionArray) {
