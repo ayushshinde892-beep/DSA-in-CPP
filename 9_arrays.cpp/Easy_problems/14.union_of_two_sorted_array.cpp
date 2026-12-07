@@ -3,20 +3,20 @@
 
 using namespace std;
 
-vector<int> findUnion(const vector<int>& a, const vector<int>& b) {
+vector<int> findUnion(const vector<int>& arr1, const vector<int>& arr2) {
     vector<int> unionArray;
     int i = 0;
     int j = 0;
 
-    while (i < a.size() && j < b.size()) {
+    while (i < arr1.size() && j < arr2.size()) {
         int value;
 
-        if (a[i] < b[j]) {
-            value = a[i++];
-        } else if (a[i] > b[j]) {
-            value = b[j++];
+        if (arr1[i] < arr2[j]) {
+            value = arr1[i++];
+        } else if (arr1[i] > arr2[j]) {
+            value = arr2[j++];
         } else {
-            value = a[i++];
+            value = arr1[i++];
             j++;
         }
 
@@ -25,16 +25,16 @@ vector<int> findUnion(const vector<int>& a, const vector<int>& b) {
         }
     }
 
-    while (i < a.size()) {
-        if (unionArray.empty() || unionArray.back() != a[i]) {
-            unionArray.push_back(a[i]);
+    while (i < arr1.size()) {
+        if (unionArray.empty() || unionArray.back() != arr1[i]) {
+            unionArray.push_back(arr1[i]);
         }
         i++;
     }
 
-    while (j < b.size()) {
-        if (unionArray.empty() || unionArray.back() != b[j]) {
-            unionArray.push_back(b[j]);
+    while (j < arr2.size()) {
+        if (unionArray.empty() || unionArray.back() != arr2[j]) {
+            unionArray.push_back(arr2[j]);
         }
         j++;
     }
@@ -45,35 +45,36 @@ vector<int> findUnion(const vector<int>& a, const vector<int>& b) {
 int main() {
     int n1, n2;
 
-    cout << "Enter the size of the first sorted array: ";
-    cin >> n1;
-
-    cout << "Enter the size of the second sorted array: ";
-    cin >> n2;
-
-    if (n1 < 0 || n2 < 0) {
-        cout << "Array sizes cannot be negative" << endl;
+    cout << "Enter size of first sorted array: " << flush;
+    if (!(cin >> n1) || n1 < 0) {
+        cout << "\nInvalid array size" << endl;
         return 0;
     }
 
-    vector<int> a(n1);
-    vector<int> b(n2);
+    cout << "Enter size of second sorted array: " << flush;
+    if (!(cin >> n2) || n2 < 0) {
+        cout << "\nInvalid array size" << endl;
+        return 0;
+    }
 
-    cout << "Enter first sorted array elements: ";
+    vector<int> arr1(n1);
+    vector<int> arr2(n2);
+
+    cout << "Enter first sorted array: " << flush;
     for (int i = 0; i < n1; i++) {
-        cin >> a[i];
+        cin >> arr1[i];
     }
 
-    cout << "Enter second sorted array elements: ";
+    cout << "Enter second sorted array: " << flush;
     for (int i = 0; i < n2; i++) {
-        cin >> b[i];
+        cin >> arr2[i];
     }
 
-    vector<int> unionArray = findUnion(a, b);
+    vector<int> unionArray = findUnion(arr1, arr2);
 
-    cout << "Union of the two arrays: ";
+    cout << "\nUnion: " << flush;
     for (int value : unionArray) {
-        cout << value << " ";
+        cout << value << " " << flush;
     }
     cout << endl;
 
