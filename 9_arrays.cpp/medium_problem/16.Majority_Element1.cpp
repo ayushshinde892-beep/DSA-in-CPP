@@ -1,21 +1,24 @@
 #include <iostream>
-#include <unordered_map>
 #include <vector>
 
 using namespace std;
 
 int findMajorityElement(const vector<int>& arr) {
-    unordered_map<int, int> frequency;
+    int ans = arr[0];
+    int frequency = 1;
 
-    for (int value : arr) {
-        frequency[value]++;
-
-        if (frequency[value] > arr.size() / 2) {
-            return value;
+    for (int i = 1; i < arr.size(); i++) {
+        if (frequency == 0) {
+            ans = arr[i];
+            frequency = 1;
+        } else if (ans == arr[i]) {
+            frequency++;
+        } else {
+            frequency--;
         }
     }
 
-    return -1;
+    return ans;
 }
 
 int main() {
@@ -36,13 +39,8 @@ int main() {
         cin >> arr[i];
     }
 
-    int majorityElement = findMajorityElement(arr);
-
-    if (majorityElement != -1) {
-        cout << "Majority element: " << majorityElement << endl;
-    } else {
-        cout << "No majority element found" << endl;
-    }
+    int value = findMajorityElement(arr);
+    cout << "Majority element : " << value << endl;
 
     return 0;
 }
