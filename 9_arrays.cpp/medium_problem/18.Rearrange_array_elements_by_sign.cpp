@@ -1,42 +1,41 @@
 #include <iostream>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
- vector<int> rearrangeArray(vector<int>& nums) {
+vector<int> rearrangeArray(vector<int>& nums) {
+    vector<int> positive;
+    vector<int> negative;
 
-        vector <int> positive;
-        vector<int> negative ;
-        vector<int> ans;
-
-        for (int i= 0;i<nums.size();i++){
-            
-            if(nums[i]>0 || nums[i]==0){
-                positive.push_back(nums[i]);
-                
-            }
-
-            else{
-                negative.push_back(nums[i]);
-                
-            }
+    for (int value : nums) {
+        if (value >= 0) {
+            positive.push_back(value);
+        } else {
+            negative.push_back(value);
         }
-        int p = 0;
-        int n = 0;
-        while(p<positive.size() && n<negative.size()){
-            ans.push_back(positive[p]);
-            ans.push_back(negative[n]);
-
-            p++;
-            n++;
-
-        }
-        return ans; 
     }
 
+    vector<int> ans;
+    int p = 0;
+    int n = 0;
+
+    while (p < positive.size() && n < negative.size()) {
+        ans.push_back(positive[p++]);
+        ans.push_back(negative[n++]);
+    }
+
+    while (p < positive.size()) {
+        ans.push_back(positive[p++]);
+    }
+
+    while (n < negative.size()) {
+        ans.push_back(negative[n++]);
+    }
+
+    return ans;
+}
+
 int main() {
-    
     int n;
     cout << "Enter the size of the array: ";
     cin >> n;
@@ -52,11 +51,13 @@ int main() {
     for (int i = 0; i < n; i++) {
         cin >> arr[i];
     }
-    
-    cout << "The rearranged element of the array are: ";
+
+    cout << "The rearranged element of the array are:";
     vector<int> elements = rearrangeArray(arr);
-    for(int value : elements){
-        cout << " " << value ;
+    for (int value : elements) {
+        cout << " " << value;
     }
+    cout << endl;
+
     return 0;
 }
